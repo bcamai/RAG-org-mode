@@ -1,8 +1,9 @@
 import argparse
+import index
 
 
-def index(path):
-    print(f"indexing {path}")
+#def index(path):
+#    print(f"indexing {path}")
 
 def search(query):
     print(f"searching {query}")
@@ -27,7 +28,7 @@ search_parser.add_argument("question")
 args = parser.parse_args()
 
 if args.command == "index":
-    index(args.path)
+    index.indexer(args.path)
 
 elif args.command == "search":
     search(args.query)
