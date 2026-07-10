@@ -11,26 +11,30 @@ class Node:
 
 class OrgModeParser:
     def parse(self, f):
-        line = next(f)
-        depth, index = self.parseTitle(line)
-        base_node = Node(line[index:].strip(), depth)
-        stack = []
-        stack.append(base_node)
-        while f and stack:
+        title = "Untitled"
+        line = next(f, None)
+        while line is not None and not line.startswith("*"):
+            if line.lower().startswith("#+title:"):
+                title = line[8:].strip()
+            line = next(f, None)
+        base_node = Node(title, 0) 
+        stack = [base_node]
+        while line is not None:
             line = next(f, None)
             if line == None:
                 break
-            if len(line) > 1:
-                depth, index = self.parseLine(line)
-                if not depth:
-                    stack[-1].content += line.strip() + " "
-                else:
-                    new_node = Node(line[index:], depth)
-                    while stack and depth <= stack[-1].depth:
-                        node = stack.pop()
-                        if stack and stack[-1] != node:
-                            stack[-1].children.append(node)
-                    stack.append(new_node)
+            #if len(line) > 1: Important information for chunking
+            depth, index = self.parseLine(line)
+            if not depth:
+                #stack[-1].content += line.strip() + " "
+                stack[-1].content += line
+            else:
+                new_node = Node(line[index:], depth)
+                while stack and depth <= stack[-1].depth:
+                    node = stack.pop()
+                    if stack and stack[-1] != node:
+                        stack[-1].children.append(node)
+                stack.append(new_node)
 
         while stack:
             node = stack.pop()
