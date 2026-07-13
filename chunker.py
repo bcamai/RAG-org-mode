@@ -35,9 +35,48 @@ def chunk_text(text, max_tokens=512, overlap=50):
         if end_idx == len(text):
             break
 
-        i = end_idx - overlap
+        i = end_idx - overlap_size
 
     return chunks
 
 def chunk_syntax_tree(root):
-    pass
+    def process_node(node, parent_path="", parent_context=""):
+        chunks = []
+        current_path = f"{parent_path} > {node.heading}" if parent_path else f"{node.heading}"
+
+        total_size = len(node.content) + sum(len(child.content) for child in node.children)
+
+        if total_size < 512 * AVG_CHARS_PER_TOKEN:
+            combined_text = parent_context + " " + node.content
+
+            for child in node.children:
+                combined_text += f"{child.heading} : {child.context}"
+
+            chunks.append({"path" : current_path,
+                           "text" : combined_text})
+
+            return chunks
+
+        content = node.content.strip()
+        context_for_children = ""
+
+        if content:
+            if len(content) < 50 * AVG_CHARS_PER_TOKEN:
+                context_for_children = parent_context + " " + context_for_children
+            else:
+                full_text = parent_context + "\n" + content
+                for chunk in chunk_text(full_text):
+                    chunks.append({"path" : current_path,
+                                   "text" : chunk})
+
+        for child in node.children:
+            chunks.extend(process_node(child, current_path, context_for_children))
+
+        return chunks
+
+    return process_node(root)
+
+
+
+
+
