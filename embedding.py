@@ -41,23 +41,24 @@ def plot_similarity_matrix(chunks, labels):
     plt.tight_layout()
     plt.show()
 
-Testing_set = {
-        "Car" : "Car is vehicle, that uses an engine, and have four wheels",
-        "Story car" : "Yesterday when I was driving a car I saw you",
-        "Person profesion" : "Mark is professional driver",
-        "Person food" : "BBQ is Marks favourite food",
-        "Person habit" : "Mark likes to sleep a lot",
-        "Question person" : "What Mark likes to eat?",
-        "Emacs def" : "Emacs is an extensible and highly customizable text editor.",
-        "Python RAG" : "I am writing a local RAG system using Python and SQLite.",
-        "Doom config" : "How do I configure Org Mode settings in Doom Emacs?",
-        "Mars planet" : "Mars is the fourth planet from the Sun and is called the Red Planet.",
-        "Moon orbit" : "The Moon orbits the Earth and is responsible for ocean tides.",
-        "Space story" : "Yesterday I watched a documentary about astronauts travelling to space.",
-        "Cat habit" : "My fluffy cat likes to sleep all day on my warm keyboard.",
-        "Dog walk" : "Taking your dog for a long walk is great for physical health.",
-        "Question pet" : "What is the healthiest food you can buy for a small puppy?"}
+def test():
+    Testing_set = {
+            "Car" : "Car is vehicle, that uses an engine, and have four wheels",
+            "Story car" : "Yesterday when I was driving a car I saw you",
+            "Person profesion" : "Mark is professional driver",
+            "Person food" : "BBQ is Marks favourite food",
+            "Person habit" : "Mark likes to sleep a lot",
+            "Question person" : "What Mark likes to eat?",
+            "Emacs def" : "Emacs is an extensible and highly customizable text editor.",
+            "Python RAG" : "I am writing a local RAG system using Python and SQLite.",
+            "Doom config" : "How do I configure Org Mode settings in Doom Emacs?",
+            "Mars planet" : "Mars is the fourth planet from the Sun and is called the Red Planet.",
+            "Moon orbit" : "The Moon orbits the Earth and is responsible for ocean tides.",
+            "Space story" : "Yesterday I watched a documentary about astronauts travelling to space.",
+            "Cat habit" : "My fluffy cat likes to sleep all day on my warm keyboard.",
+            "Dog walk" : "Taking your dog for a long walk is great for physical health.",
+            "Question pet" : "What is the healthiest food you can buy for a small puppy?"}
 
-plot_similarity_matrix(list(Testing_set.values()), list(Testing_set.keys()))
+    plot_similarity_matrix(list(Testing_set.values()), list(Testing_set.keys()))
 
 
