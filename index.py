@@ -26,7 +26,8 @@ def indexer(path):
                     print(f"Skipped file {e.name}. No root node")
                     continue
 
-                embedded_chunks = embed(list(chunk["text"] for chunk in chunks))
+                text_to_embed = list(chunk["text"] for chunk in chunks)
+                embedded_chunks = embed(text_to_embed)
 
                 for embedding, chunk in zip(embedded_chunks, chunks):
 

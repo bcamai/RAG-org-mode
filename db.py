@@ -50,3 +50,8 @@ def insert_chunk(conn, file_path, collection, heading_path, content, embedding: 
     ''', (chunk_id, binary_embedding))
     
     conn.commit()
+
+
+if __name__ == "__main__":
+    conn = get_db_connection()
+    init_tables(conn)

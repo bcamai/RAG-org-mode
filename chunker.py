@@ -50,7 +50,7 @@ def chunk_syntax_tree(root):
             combined_text = parent_context + " " + node.content
 
             for child in node.children:
-                combined_text += f"{child.heading} : {child.context}"
+                combined_text += f"{child.heading} : {child.content}"
 
             chunks.append({"path" : current_path,
                            "text" : combined_text})

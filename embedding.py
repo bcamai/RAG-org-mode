@@ -8,8 +8,6 @@ embedder = TextEmbedding(model_name="nomic-ai/nomic-embed-text-v1.5")
 def embed(chunks):
     if len(chunks) == 0:
         return []
-    elif len(chunks) == 1:
-        return list(embedder.embed([chunks]))
     else:
         return list(embedder.embed(chunks))
 
