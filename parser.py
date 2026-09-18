@@ -13,7 +13,7 @@ class OrgModeParser:
     def parse(self, f):
         title = "Untitled"
         line = next(f, None)
-        while line is not None and not line.startswith("*"):
+        while line is not None and not line.startswith("*"): # TODO handle empty files and files without title but with content with depth 0
             if line.lower().startswith("#+title:"):
                 title = line[8:].strip()
             line = next(f, None)
@@ -23,7 +23,7 @@ class OrgModeParser:
             line = next(f, None)
             if line == None:
                 break
-            #if len(line) > 1: Important information for chunking
+            #if len(line) > 1: Formating is important information for chunking, don't delete empty lines
             depth, index = self.parseLine(line)
             if not depth:
                 #stack[-1].content += line.strip() + " "
